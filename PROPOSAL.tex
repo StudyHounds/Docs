@@ -1,0 +1,145 @@
+\documentclass{article}
+
+%%%%% packages to import %%%%%%
+\usepackage{graphicx} % Required for inserting images
+\usepackage[useregional]{datetime2}
+\usepackage[margin=1in]{geometry}
+\usepackage[normalem]{ulem}
+
+%%%%% title information %%%%%%
+\title{Project Proposal: StudyHounds}
+\author{Cyrus McCollim, Jorge Sacasa}
+\date{\today}
+
+\begin{document}
+\maketitle % make title information appear here
+
+\section{Client Information}
+% Complete the list items about your client
+\begin{enumerate}
+    \item Client name: Dr. Justine Khadduri
+    \item Client title: Director of Learning Support
+    \item Client email address: jfkhadduri@loyola.edu
+    \item Client employer: Loyola University Maryland
+    \item How you know the client: Worked with Dr. Khadduri in The Study
+\end{enumerate} 
+
+\section{Project Description}
+% You must complete the following 4 subsections. The instructor will use this information to determine if your project might be feasible or not.
+
+% Comment out the bracketed instructions as you finish subsections
+\subsection{Overview}
+We are proposing to build StudyHounds, a web app that helps tutors and tutees at The Study find each other, reserve tables, and check in and out of appointments. It also cuts down on administrative work by tracking actual session times and replacing manual time entry in Workday.
+
+StudyHounds pulls appointments from WCONLINE through its API, which is easy to set up under ``Global System Settings API Configuration.'' The API is read-only, so StudyHounds can't change anything in WCONLINE, and appointments are still booked there. StudyHounds handles what happens after booking: checking in and out, finding your tutor's table, recording real session times, and getting accurate hours into Workday.
+
+Tutors will also have a Meet the Tutor profile that students can browse before booking. Directors get a dashboard where they approve time corrections, export a file of tutors' hours to upload to Workday, and see how The Study is being used.
+ 
+
+\subsection{Key Features}
+
+\begin{enumerate}
+    \item \textbf{WCONLINE synchronization.} A background service
+    pulls appointments, tutor assignments, and student records from the
+    WCONLINE API on a regular schedule. It handles new, rescheduled, and
+    cancelled appointments by comparing each pull with what is already
+    stored.
+
+    \item \textbf{Appointment check-in/check-out.} Each appointment moves through
+    states (\emph{scheduled}, \emph{one party arrived}, \emph{in
+    session}, \emph{completed}, \emph{no-show}). Students and tutors
+    click ``I'm here'' on their appointment, and StudyHounds records the
+    appointment start and end times. In-person, online, and group sessions use
+    the same process, and the paper sign-in sheet for group sessions is no
+    longer needed. If nobody checks out of a session, it is closed automatically
+    and flagged for review.
+
+    \item \textbf{Table reservation floor map.} The first person to
+    arrive picks a table on an interactive map of The Study. The map shows
+    which tables are free and which are taken, and the other person sees
+    where their peer is sitting. No two groups can claim the same table at the
+    same time. Tables have a name, seat count, and unique id. Administrators can
+    adjust the floor layout to match the physical space when it is rearranged.
+
+    \item \textbf{Tutor directory.} Tutors can log in to edit their profile,
+    photo, bio, and the courses they tutor. Students can search and filter
+    the directory by course or subject before booking, and the tutor's
+    profile also shows up on the check-in screen.
+
+    \item \textbf{(**NEEDS APPROVAL)} \textbf{Athlete study-hour tracking.} Athletes can log a
+    ``Study Time'' visit without an appointment. StudyHounds adds up their
+    hours and shows their progress toward the required weekly minimum,
+    which may be able to replace the separate WCONLINE card swipe. 
+
+    \item \textbf{Time-correction.} If a check-in or check-out
+    time is wrong, the tutor submits a correction with a reason. A director
+    approves or rejects it from their dashboard. Every change is saved in
+    an audit log that records the original value, the new value, who
+    requested it, and who approved it.
+
+    \item \textbf{Workday export.} Directors can generate a file of every
+    tutor's approved session times for a pay period, formatted for
+    Workday's bulk time-entry import. Each session is given the correct
+    time-entry type (for example, sessions with athletes), so tutors no
+    longer need to enter their time in Workday by hand. \textbf{(**TRACKING 
+    ATHLETE TUTORING APPOINTMENTS NEEDS APPROVAL)}
+
+    \item \textbf{Director dashboard.} Directors can view and
+    export tutoring data, including flagged sessions, athlete study-hour reports, 
+    and usage statistics such as busy hours, no-show rates, table use, and demand
+    by course.
+\end{enumerate}
+
+\subsection{New Processes}
+
+Here is how each type of user's process changes once StudyHounds is in place.
+
+\subsubsection*{Tutees}
+\begin{enumerate}
+    \item Look up a tutor's profile on Meet the Tutor if desired.
+    \item Book an appointment in WCONLINE, same as now.
+    \item At The Study, open the appointment and click ``I'm here.''
+    \item Go to your tutor's table, or pick a table if you're first.
+\end{enumerate}
+**Athletes without an appointment check in as ``Study Time'' instead.
+
+\subsubsection*{Tutors}
+\begin{enumerate}
+    \item Check in on StudyHounds and grab a table if you're first.
+    \item Check out when the session ends.
+    \item Fill out the client report form in WCONLINE. StudyHounds links to
+    it and reminds you if it's missing.
+    \item If a time is wrong, send a correction in StudyHounds.
+\end{enumerate}
+**Tutors no longer enter hours in Workday.
+
+\subsubsection*{Directors}
+\begin{enumerate}
+    \item Approve or reject tutor corrections on the dashboard.
+    \item Check for sessions still missing a client report form.
+    \item Export the pay period's time file and upload it to Workday.
+    \item Check usage stats and update the floor layout when The Study is rearranged.
+\end{enumerate}
+
+\subsection{Why this Project is Interesting}
+This project is interesting to us because we have tutored in The Study before and we think these improvements will make things easier for everyone involved: students, tutors, and administrators.
+
+Students will get one place to check in and out, whether they are athletes logging study hours or coming in for a regular appointment. They can search for tutors by course before booking, and when they arrive they can see exactly which table their tutor is at.
+
+Tutors no longer have to enter their hours in Workday, which is often inconvenient and eats into tutoring time. If a time is wrong, they can fix it in StudyHounds instead of a spreadsheet.
+
+Administrators no longer have to compare times by hand or keep a spreadsheet of corrections. Corrections come to them for approval, and hours go into Workday with one upload. The dashboard also shows them things they can't easily see now, like busy hours, no-show rates, and which courses need more tutors.
+
+
+\subsection{Areas of CS required}
+There are a lot of areas of CS required for this project. The main ones we will focus on include API integration since we are going to be working with WCONLINE's API and keeping our data in sync with it, and database management, since we need to store and handle the system's information, including an audit log of time corrections. Another area we will focus on is role-based access control and privacy since multiple different types of users will interface with the system and need varying permission levels. Human-computer interaction is also important, since check-in needs to be quick and easy for students and tutors, and the admin dashboard needs to be simple for staff to use. Finally, we will use data processing and analytics to turn records into accurate time reports, usage statistics, and a file that admins can import into Workday.
+
+\subsection{Potential Concerns and Questions}
+Right now, student-athletes log their study hours by swiping their Loyola ID card at a card reader connected to WCONLINE. StudyHounds could take this over by having athletes check in as ``Study Time'' instead. This part needs approval from SASS, so we will need to meet with them before building it. If they decide against it, athletes will keep swiping in WCONLINE, and StudyHounds will still handle their tutoring appointments.
+
+Separately, StudyHounds could use ID card swipes to confirm who is checking in, for any student or tutor. WCONLINE's card readers act like a keyboard that types out the card number (``Card Reader Support''), so StudyHounds could read the same input and match it to the student's ID from WCONLINE. We would need to confirm with the University that we can use card numbers this way. Without card swipes, check-in is just clicking your appointment, with no check that the person is who they say they are.
+
+\section{Summary of Efforts to Find a Project}
+We started by emailing potential clients to ask whether they had a problem a software project could help with. After hearing back, we met with our client twice to learn about their current process. They walked us through the pain points they face and the areas they would most like to improve, and told us what they need from a new system. This proposal is built around those needs and aims to address each of the concerns they raised.
+
+\end{document}
